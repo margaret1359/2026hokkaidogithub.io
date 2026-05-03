@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>北海道旅のしおり｜2026/05/06–05/11</title>
+  <style>
+    :root{
+      --bg:#f6f1e8;
+      --paper:#fffdf8;
+      --paper-2:#fbf7f0;
+      --ink:#2f2a25;
+      --muted:#7a7064;
+      --line:#ded4c6;
+      --accent:#7e9372;
+      --accent-soft:#edf2e9;
+      --accent-2:#c68b67;
+      --accent-2-soft:#f8ece4;
+      --accent-3:#718296;
+      --accent-3-soft:#ebf0f4;
+      --shadow:0 14px 32px rgba(76,63,48,.08);
+      --shadow-soft:0 8px 20px rgba(76,63,48,.05);
+      --radius:22px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255,255,255,.8), transparent 28%),
+        radial-gradient(circle at 88% 5%, rgba(203,217,232,.18), transparent 18%),
+        linear-gradient(180deg, #f9f5ee 0%, #f4eee3 100%);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      line-height:1.65;
+      letter-spacing:.01em;
+    }
+
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.35;
+      background-image:
+        linear-gradient(rgba(120,110,90,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120,110,90,.02) 1px, transparent 1px);
+      background-size: 28px 28px, 28px 28px;
+      mix-blend-mode:multiply;
+    }
+
+    img{max-width:100%}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+
+    .app{
+      width:min(980px,100%);
+      margin:0 auto;
+      padding:18px 14px calc(88px + var(--safe-bottom));
+      position:relative;
+      z-index:1;
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,253,248,.96), rgba(250,246,239,.94));
+      border:1px solid rgba(222,212,198,.85);
+      border-radius:30px;
+      box-shadow:var(--shadow);
+      padding:26px 20px 18px;
+      isolation:isolate;
+    }
+    .hero:before,
+    .hero:after{
+      content:"";
+      position:absolute;
+      inset:auto;
+      pointer-events:none;
+    }
+    .hero:before{
+      width:220px;height:220px;right:-65px;top:-75px;
+      background:radial-gradient(circle, rgba(198,139,103,.18), transparent 65%);
+      border-radius:50%;
+    }
+    .hero:after{
+      left:0;right:0;bottom:0;height:88px;
+      background:
+        radial-gradient(circle at 15% 120%, #e8e0d4 0 44px, transparent 45px),
+        radial-gradient(circle at 35% 120%, #e6ded2 0 58px, transparent 59px),
+        radial-gradient(circle at 58% 120%, #ede5da 0 50px, transparent 51px),
+        radial-gradient(circle at 82% 120%, #e4dbcf 0 54px, transparent 55px);
+      opacity:.95;
+      z-index:-1;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-weight:700;
+      padding:7px 12px;
+      background:#f7f1e7;
+      border:1px solid var(--line);
+      border-radius:999px;
+    }
+    .eyebrow:before{content:"✦";color:var(--accent-2)}
+
+    h1,h2,h3,.j-title{
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif TC", "PMingLiU", serif;
+      letter-spacing:.02em;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.4fr .9fr;
+      gap:18px;
+      align-items:end;
+      margin-top:14px;
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(30px,7vw,44px);
+      line-height:1.15;
+    }
+    .hero-sub{
+      margin:10px 0 0;
+      color:#655b50;
+      font-size:15px;
+    }
+    .jp-line{
+      color:var(--accent);
+      font-size:14px;
+      margin-top:8px;
+      letter-spacing:.08em;
+    }
+
+    .stamp-card{
+      background:rgba(255,252,246,.9);
+      border:1px dashed #cfbfac;
+      border-radius:22px;
+      padding:14px 14px 12px;
+      box-shadow: var(--shadow-soft);
+      transform: rotate(-1.2deg);
+    }
+    .stamp-card h3{margin:0 0 10px;font-size:16px}
+    .mini-meta{
+      display:grid;
+      grid-template-columns: repeat(2,1fr);
+      gap:10px;
+    }
+    .mini-meta .box{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:10px 10px 9px;
+    }
+    .mini-meta strong{display:block;font-size:18px;color:var(--accent-2)}
+    .mini-meta span{display:block;font-size:12px;color:var(--muted)}
+
+    .toolbar{
+      position:sticky;
+      top:0;
+      z-index:15;
+      margin:14px -14px 6px;
+      padding:12px 14px 12px;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(246,241,232,.94), rgba(246,241,232,.76));
+      border-bottom:1px solid rgba(222,212,198,.8);
+    }
+    .search-wrap{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      background:rgba(255,253,248,.95);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:12px 14px;
+      box-shadow: var(--shadow-soft);
+    }
+    .search-wrap span{color:var(--muted)}
+    .search-wrap input{
+      width:100%;
+      border:0;
+      outline:0;
+      background:transparent;
+      color:var(--ink);
+    }
+    .tabs{
+      display:flex;
+      gap:8px;
+      overflow-x:auto;
+      scrollbar-width:none;
+      padding-top:10px;
+    }
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{
+      border:1px solid var(--line);
+      background:#fffaf3;
+      color:#786d61;
+      border-radius:999px;
+      padding:9px 13px;
+      white-space:nowrap;
+      box-shadow:0 5px 12px rgba(76,63,48,.04);
+    }
+    .tab.active{
+      background:var(--accent);
+      color:#fff;
+      border-color:var(--accent);
+    }
+
+    .section-title{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:12px;
+      margin:24px 2px 12px;
+    }
+    .section-title h2{margin:0;font-size:24px}
+    .section-title small{color:var(--muted);white-space:nowrap}
+
+    .intro-grid{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:12px;
+    }
+    .intro-card{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:16px 15px;
+      box-shadow:var(--shadow-soft);
+      position:relative;
+      overflow:hidden;
+    }
+    .intro-card:before{
+      content:"";
+      position:absolute;
+      right:-12px; top:-12px;
+      width:68px; height:68px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(126,147,114,.13), transparent 68%);
+    }
+    .intro-card h3{margin:0 0 7px;font-size:18px}
+    .intro-card p{margin:0;color:var(--muted);font-size:14px}
+
+    .days{
+      display:grid;
+      gap:16px;
+    }
+    .day-card{
+      background:linear-gradient(180deg, rgba(255,253,249,.96), rgba(251,247,240,.96));
+      border:1px solid var(--line);
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .day-card:before{
+      content:"";
+      position:absolute;
+      left:0; top:0; bottom:0;
+      width:6px;
+      background:linear-gradient(180deg, #d3c3b0, #efe6da);
+    }
+    .day-head{
+      padding:18px 18px 14px 20px;
+      border-bottom:1px dashed var(--line);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .day-mark{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:12px;
+      font-weight:700;
+      color:var(--accent-2);
+      background:var(--accent-2-soft);
+      border:1px solid #ecd5c6;
+      border-radius:999px;
+      padding:5px 10px;
+      margin-bottom:8px;
+    }
+    .day-title{margin:0;font-size:22px;line-height:1.3}
+    .day-date{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:6px;
+    }
+    .route-summary{
+      display:flex;
+      flex-wrap:wrap;
+      gap:7px;
+      margin-top:10px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      background:var(--accent-soft);
+      color:#51624a;
+      border:1px solid #d8e2d1;
+    }
+    .pill.food{background:var(--accent-2-soft);color:#9a5f3c;border-color:#ecd5c6}
+    .pill.hotel{background:var(--accent-3-soft);color:#55677b;border-color:#d8e0e7}
+    .pill.shopping{background:#f1eadf;color:#7b684f;border-color:#e1d3c1}
+
+    .day-side{
+      min-width:84px;
+      text-align:right;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.5;
+      padding-top:4px;
+    }
+
+    .timeline{
+      position:relative;
+      padding:8px 16px 14px 20px;
+    }
+    .timeline:before{
+      content:"";
+      position:absolute;
+      left:56px; top:18px; bottom:18px;
+      width:1px;
+      background:linear-gradient(180deg, #cfc3b5, #e8ddd1);
+    }
+    .item{
+      position:relative;
+      display:grid;
+      grid-template-columns: 44px 1fr;
+      gap:14px;
+      padding:12px 0;
+    }
+    .time{
+      font-size:13px;
+      color:#877768;
+      font-weight:800;
+      text-align:right;
+      padding-top:2px;
+      font-variant-numeric:tabular-nums;
+    }
+    .dot{
+      position:absolute;
+      left:50px;
+      top:18px;
+      width:11px;height:11px;
+      border-radius:50%;
+      background:var(--accent);
+      border:2px solid #fff;
+      box-shadow:0 0 0 3px rgba(126,147,114,.18);
+    }
+    .content{
+      background:rgba(255,255,255,.62);
+      border:1px solid rgba(222,212,198,.9);
+      border-radius:18px;
+      padding:12px 12px 11px;
+      box-shadow:0 6px 12px rgba(76,63,48,.03);
+    }
+    .content h3{
+      margin:0;
+      font-size:16px;
+      line-height:1.45;
+    }
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:7px;
+      margin-top:8px;
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      border-radius:999px;
+      background:#fffefb;
+      border:1px solid var(--line);
+      color:var(--muted);
+      padding:5px 8px;
+      font-size:12px;
+      font-weight:650;
+    }
+    .note{
+      margin:10px 0 0;
+      padding:9px 11px;
+      border-radius:12px;
+      background:#fffcf7;
+      border:1px dashed #e8d7c4;
+      color:#685f54;
+      font-size:13px;
+      white-space:pre-line;
+    }
+
+    .hotel-wrap details{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:22px;
+      box-shadow:var(--shadow-soft);
+      overflow:hidden;
+      margin-bottom:10px;
+    }
+    .hotel-wrap summary{
+      list-style:none;
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:16px;
+      font-weight:800;
+    }
+    .hotel-wrap summary::-webkit-details-marker{display:none}
+    .price{
+      color:var(--accent-2);
+      background:var(--accent-2-soft);
+      border:1px solid #ecd5c6;
+      border-radius:999px;
+      padding:5px 10px;
+      font-size:13px;
+      white-space:nowrap;
+    }
+    .plan-body{padding:0 16px 16px}
+    .plan-row{
+      padding:12px 0;
+      border-top:1px dashed var(--line);
+    }
+    .plan-row strong{display:block}
+    .plan-row span{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+    .note-block{
+      color:#665e54;
+      background:#fffbf4;
+      border:1px dashed #e8d7c4;
+      border-radius:16px;
+      padding:12px 13px;
+      font-size:13px;
+    }
+
+    .empty{
+      display:none;
+      text-align:center;
+      color:var(--muted);
+      padding:28px 10px;
+    }
+
+    .bottom-nav{
+      position:fixed;
+      left:0;right:0;bottom:0;
+      z-index:18;
+      background:rgba(255,252,246,.92);
+      backdrop-filter:blur(14px);
+      border-top:1px solid var(--line);
+      padding:8px 12px calc(8px + var(--safe-bottom));
+    }
+    .bottom-nav-inner{
+      width:min(640px,100%);
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:8px;
+    }
+    .bottom-nav a{
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:800;
+      padding:9px 6px;
+      border-radius:14px;
+    }
+    .bottom-nav-inner.two-items{grid-template-columns:repeat(2,1fr)}
+    .bottom-nav a.active,.bottom-nav a:focus{background:var(--accent-soft);color:#4f6247}
+
+    @media (max-width: 760px){
+      .hero-grid{grid-template-columns:1fr}
+      .intro-grid{grid-template-columns:1fr}
+      .toolbar{margin-inline:-14px}
+      .day-head{display:block}
+      .day-side{text-align:left;margin-top:10px;min-width:0}
+      .timeline{padding-right:14px}
+    }
+
+    @media (max-width: 520px){
+      .app{padding-inline:12px}
+      .toolbar{margin-inline:-12px;padding-inline:12px}
+      .timeline:before{left:49px}
+      .dot{left:44px}
+      .item{grid-template-columns:38px 1fr;gap:12px}
+      .time{font-size:12px}
+      .hero{padding:22px 17px 16px}
+      .section-title h2{font-size:22px}
+      .day-title{font-size:20px}
+    }
+
+    @media (min-width: 860px){
+      .days{grid-template-columns:1fr 1fr}
+      .day-card.wide{grid-column:1 / -1}
+    }
+  </style>
+</head>
+<body>
+  <main class="app" id="top">
+    <section class="hero">
+      <div class="eyebrow">旅のしおり ・ HOKKAIDO</div>
+      <div class="hero-grid">
+        <div>
+          <h1>北海道 6 日小旅行</h1>
+          <div class="jp-line">やさしい色、溫泉、小樽海風與札幌夜景</div>
+          <p class="hero-sub">2026/05/06（三）– 05/11（一）｜新千歲・登別・札幌・小樽・定山溪<br></p>
+        </div>
+        <aside class="stamp-card">
+          <h3>旅程小抄</h3>
+          <div class="mini-meta">
+            <div class="box"><strong>6 天</strong><span>行程天數</span></div>
+            <div class="box"><strong>自駕</strong><span>主要交通</span></div>
+            <div class="box"><strong>3 段</strong><span>住宿安排</span></div>
+            <div class="box"><strong>溫泉・海鮮</strong><span>旅程關鍵字</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="搜尋與日期切換">
+      <label class="search-wrap">
+        <span>⌕</span>
+        <input id="search" type="search" placeholder="搜尋景點、餐廳、飯店或備註…" autocomplete="off" />
+      </label>
+      <div class="tabs" id="tabs" role="tablist" aria-label="日期切換"></div>
+    </section>
+
+    <section id="overview">
+      <div class="section-title">
+        <h2>旅程重點</h2>
+        <small>先看整體氛圍</small>
+      </div>
+      <div class="intro-grid">
+        <article class="intro-card">
+          <h3>Day 1–2｜登別溫泉</h3>
+          <p>抵達新千歲取車後前往登別，安排溫泉街、泉源公園、地獄谷與天然足湯，步調較舒服。</p>
+        </article>
+        <article class="intro-card">
+          <h3>Day 3｜小樽 + 夜景</h3>
+          <p>小樽水族館、運河商店街，傍晚回札幌搭藻岩山纜車看夜景，再吃成吉思汗。</p>
+        </article>
+        <article class="intro-card">
+          <h3>Day 4–5｜近郊與市區</h3>
+          <p>定山溪、狸小路、大通公園、啤酒博物館與市場美食，保留一些彈性給逛街與臨時安排。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="itinerary">
+      <div class="section-title">
+        <h2>每日行程</h2>
+        <small id="resultCount">全部行程</small>
+      </div>
+      <div class="days" id="days"></div>
+      <div class="empty" id="empty">沒有找到符合的內容，可以試試「小樽」「飯店」「早餐」「夜景」等關鍵字。</div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="手機底部導覽">
+    <div class="bottom-nav-inner two-items">
+      <a href="#overview">重點</a>
+      <a href="#itinerary" class="active">行程</a>
+    </div>
+  </nav>
+
+  <script>
+    const days = [
+      {
+        day: 'Day 1', date: '2026/05/06', weekday: '週三', theme: '抵達新千歲・登別溫泉',
+        summary: ['桃園機場', '新千歲機場', '登別格蘭溫泉飯店'],
+        items: [
+          ['05:30','🚗 家裡 > 桃園機場','約 30 分鐘',''],
+          ['06:00','桃園機場海關流程','約 2 小時 35 分鐘',''],
+          ['08:35','✈️ 桃園機場 > 新千歲機場','約 5 小時 25 分鐘','13:35 抵達'],
+          ['14:00','🍽️ 機場午餐','約 1 小時 30 分鐘',''],
+          ['15:30','🚗 新千歲機場 > Times 租車','約 30 分鐘',''],
+          ['16:00','🚗 Times 租車據點 > 登別格蘭溫泉飯店','約 1 小時','15:00 入住'],
+          ['17:00','登別溫泉街・泉源公園','約 1 小時',''],
+          ['18:00','🍽️ 溫泉市場','','鰻魚飯、海鮮、炭烤玉米、魔閰炒麵'],
+          ['','登別格蘭溫泉飯店','','']
+        ]
+      },
+      {
+        day: 'Day 2', date: '2026/05/07', weekday: '週四', theme: '登別地獄谷・札幌夜櫻',
+        summary: ['登別', '北海道神宮', '薄野'],
+        items: [
+          ['10:00','退房','約 10 分鐘',''],
+          ['10:10','登別櫻木隧道','約 40 分鐘',''],
+          ['10:50','🍽️ Maruhira','約 1 小時 10 分鐘','11:00 營業'],
+          ['12:00','登別大湯沼川天然足湯・地獄谷','約 2 小時',''],
+          ['14:00','🚗 登別地獄谷 > Vessel Hotel Campana Susukino','約 2 小時',''],
+          ['16:00','北海道神宮 六花亭 / 圓山公園夜櫻','約 1 小時','茶屋結束時間：下午 5 點'],
+          ['17:00','Vessel Hotel Campana Susukino','約 1 小時',''],
+          ['18:00','🍽️ 湯咖喱 奥芝商店 実家','約 1 小時 30 分鐘',''],
+          ['19:30','Super ARCS 或 Dinner Bell 採買宵夜','約 1 小時',''],
+          ['20:30','Vessel Hotel Campana Susukino','','']
+        ]
+      },
+      {
+        day: 'Day 3', date: '2026/05/08', weekday: '週五', theme: '小樽水族館・藻岩山夜景',
+        summary: ['小樽水族館', '小樽運河', '藻岩山'],
+        items: [
+          ['08:00','🍽️ Vessel Hotel Campana Susukino 早餐','約 2 小時 30 分鐘','6:00–9:30，結束 10:00'],
+          ['10:30','退房','',''],
+          ['10:30','🚗 Vessel Hotel Campana Susukino > 小樽水族館','約 1 小時','可以先在 KKday 買票'],
+          ['11:30','小樽水族館','約 4 小時 30 分鐘','企鵝野餐（海獸公園）12:00（30 min）\n海豹活動 13:20 / 15:20（10 min）\n企鵝活動 13:30 / 15:30（10 min）\n北海獅活動 13:50 / 15:50（10 min）'],
+          ['16:00','小樽運河 商店街','約 2 小時','餓的話可以買點心，或去附近三角市場；海鮮營業到 16:00'],
+          ['18:00','🚗 小樽運河 商店街 > 藻岩山纜車','約 1 小時',''],
+          ['19:00','藻岩山纜車','約 1 小時','搭纜車觀夜景'],
+          ['20:00','🚗 藻岩山纜車 > 成吉思汗 達摩 本店','約 10 分鐘',''],
+          ['20:10','🍽️ 成吉思汗 達摩 本店','約 1 小時 20 分鐘',''],
+          ['21:30','Randor Hotel Sapporo Prestige','','']
+        ]
+      },
+      {
+        day: 'Day 4', date: '2026/05/09', weekday: '週六', theme: '定山溪・狸小路逛街',
+        summary: ['二條市場', '定山溪', '狸小路'],
+        items: [
+          ['10:00','🍽️ 二條市場','約 1 小時',''],
+          ['11:00','🚗 二條市場 > 定山溪','約 30 分鐘',''],
+          ['11:30','定山溪溫泉街 / 小金湯さくらの森 / 二見吊橋','約 2 小時 30 分鐘',''],
+          ['14:00','國營瀧野鈴蘭丘陵公園（TBD）','約 2 小時','需門票、佔地廣大；花況與體能狀況再決定'],
+          ['16:00','🚗 國營瀧野鈴蘭丘陵公園 > 札幌市區 / 狸小路','約 30 分鐘',''],
+          ['16:30','市區 / 狸小路逛街','約 3 小時',''],
+          ['19:30','🍽️ Torinto 迴轉壽司','約 1 小時',''],
+          ['20:30','市區 / 狸小路逛街','約 1 小時 30 分鐘',''],
+          ['22:00','半夜聖代店？','待確認','要再找一下'],
+          ['','Randor Hotel Sapporo Prestige','','']
+        ]
+      },
+      {
+        day: 'Day 5', date: '2026/05/10', weekday: '週日', theme: '札幌市區・大通公園',
+        summary: ['札幌逛街', '大通公園', '啤酒博物館'],
+        items: [
+          ['10:00','🚗 Randor Hotel Sapporo Prestige > 札幌市區','約 30 分鐘',''],
+          ['10:30','札幌逛街','約 2 小時',''],
+          ['12:30','🍽️ 氷雪の門','約 1 小時 30 分鐘',''],
+          ['14:00','大通公園','約 1 小時','大通公園美食：烤玉米攤車在三丁目噴水池旁，整個公園只有一家'],
+          ['15:00','啤酒博物館','約 1 小時 30 分鐘',''],
+          ['16:30','逛街','約 3 小時 30 分鐘',''],
+          ['20:00','🍽️ 牛舌燒肉店','約 2 小時',''],
+          ['22:00','Randor Hotel Sapporo Prestige','','']
+        ]
+      },
+      {
+        day: 'Day 6', date: '2026/05/11', weekday: '週一', theme: '二條市場・返程',
+        summary: ['退房', '還車', '新千歲機場'],
+        items: [
+          ['07:30','退房','',''],
+          ['07:30','🍽️ 二條市場','約 1 小時',''],
+          ['08:30','🚗 二條市場 > Times 租車公司','約 1 小時',''],
+          ['09:30','Times 租車公司','約 30 分鐘',''],
+          ['10:00','新千歲機場','約 5 小時 5 分鐘',''],
+          ['15:05','✈️ 新千歲機場 > 桃園機場','','']
+        ]
+      }
+    ];
+
+    const tabs = document.getElementById('tabs');
+    const daysEl = document.getElementById('days');
+    const search = document.getElementById('search');
+    const resultCount = document.getElementById('resultCount');
+    const empty = document.getElementById('empty');
+    let activeDay = 'all';
+
+    function typePill(text) {
+      if (text.includes('🍽️')) return '<span class="pill food">餐食</span>';
+      if (text.includes('Hotel') || text.includes('飯店') || text.includes('Vessel') || text.includes('Randor')) return '<span class="pill hotel">住宿</span>';
+      if (text.includes('🚗') || text.includes('✈️')) return '<span class="pill">交通</span>';
+      if (text.includes('逛街') || text.includes('商店街') || text.includes('狸小路')) return '<span class="pill shopping">逛街</span>';
+      return '<span class="pill">景點</span>';
+    }
+
+    function renderTabs() {
+      const all = `<button class="tab ${activeDay === 'all' ? 'active' : ''}" data-day="all">全部</button>`;
+      const dayTabs = days.map(d => `<button class="tab ${activeDay === d.day ? 'active' : ''}" data-day="${d.day}">${d.day}｜${d.weekday}</button>`).join('');
+      tabs.innerHTML = all + dayTabs;
+      tabs.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+        activeDay = btn.dataset.day;
+        render();
+        document.getElementById('itinerary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }));
+    }
+
+    function matchesDay(day, keyword) {
+      if (!keyword) return true;
+      return JSON.stringify(day).toLowerCase().includes(keyword);
+    }
+
+    function render() {
+      const keyword = search.value.trim().toLowerCase();
+      renderTabs();
+      const filtered = days
+        .filter(day => activeDay === 'all' || day.day === activeDay)
+        .filter(day => matchesDay(day, keyword));
+
+      daysEl.innerHTML = filtered.map(day => {
+        const items = day.items.filter(item => !keyword || item.join(' ').toLowerCase().includes(keyword) || day.theme.toLowerCase().includes(keyword));
+        if (keyword && items.length === 0 && !matchesDay(day, keyword)) return '';
+        return `
+          <article class="day-card ${day.day === 'Day 3' ? 'wide' : ''}" id="${day.day.replace(' ', '-').toLowerCase()}">
+            <header class="day-head">
+              <div>
+                <div class="day-mark">${day.day}</div>
+                <h2 class="day-title">${day.theme}</h2>
+                <div class="day-date">${day.date}｜${day.weekday}</div>
+                <div class="route-summary">${day.summary.map(s => `<span class="pill">${s}</span>`).join('')}</div>
+              </div>
+              <div class="day-side">旅程主軸<br>${day.summary.join(' ・ ')}</div>
+            </header>
+            <div class="timeline">
+              ${items.map(item => `
+                <div class="item">
+                  <div class="time">${item[0] || '—'}</div>
+                  <span class="dot" aria-hidden="true"></span>
+                  <div class="content">
+                    <h3>${item[1]}</h3>
+                    <div class="meta">${typePill(item[1])}${item[2] ? `<span class="tag">⏱ ${item[2]}</span>` : ''}</div>
+                    ${item[3] ? `<p class="note">${item[3]}</p>` : ''}
+                  </div>
+                </div>`).join('')}
+            </div>
+          </article>`;
+      }).join('');
+
+      const cards = daysEl.querySelectorAll('.day-card').length;
+      resultCount.textContent = keyword ? `找到 ${cards} 天相關行程` : (activeDay === 'all' ? '全部行程' : activeDay);
+      empty.style.display = cards ? 'none' : 'block';
+    }
+
+    search.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
